@@ -30,6 +30,12 @@
                 match[1] + '?autoplay=1&controls=1&rel=0';
             document.body.removeChild(status);
             document.body.appendChild(player);
+            window.addEventListener('message', function(event) {
+                if (event.source === window.parent &&
+                    event.data === 'yahyaiptv-focus-player') {
+                    player.focus();
+                }
+            });
             window.addEventListener('keydown', function(event) {
                 if (event.key === 'Escape' || event.key === 'Backspace' ||
                     event.keyCode === 10009 || event.keyCode === 461) {
